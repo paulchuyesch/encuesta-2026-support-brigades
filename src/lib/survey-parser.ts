@@ -62,7 +62,7 @@ function cellToString(value: RawCell): string {
     const mm = String(value.getMinutes()).padStart(2, '0');
     return `${m}/${d}/${y} ${hh}:${mm}`;
   }
-  return String(value).replace(/\u00a0/g, ' ').trim();
+  return String(value).replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ').trim();
 }
 
 function resolveColumns(headers: string[]): ColumnMapping {
@@ -307,13 +307,28 @@ export function parseCsvBuffer(buffer: ArrayBuffer, sourceName: string): SurveyD
   return parseMatrixToDataset(result.data, sourceName);
 }
 
+function normalizeExcelDateCell(value: unknown): RawCell {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    const m = value.getUTCMonth() + 1;
+    const d = value.getUTCDate();
+    const y = value.getUTCFullYear();
+    const hh = value.getUTCHours();
+    const mm = String(value.getUTCMinutes()).padStart(2, '0');
+    return `${m}/${d}/${y} ${hh}:${mm}`;
+  }
+  return value as RawCell;
+}
+
 /** Parses an uploaded Excel (.xlsx) file buffer via read-excel-file. */
 export async function parseXlsxBuffer(
   buffer: ArrayBuffer,
   sourceName: string,
 ): Promise<SurveyDataset> {
   const sheetData = await readSheet(buffer);
-  return parseMatrixToDataset(sheetData as unknown as RawCell[][], sourceName);
+  const normalized: RawCell[][] = sheetData.map((row) =>
+    row.map((cell) => normalizeExcelDateCell(cell)),
+  );
+  return parseMatrixToDataset(normalized, sourceName);
 }
 
 /** Parses either a .csv or .xlsx File/ArrayBuffer by file extension. */

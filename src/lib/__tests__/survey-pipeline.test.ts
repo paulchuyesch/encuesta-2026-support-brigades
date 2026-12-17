@@ -8,12 +8,21 @@ import {
   exportResponsesToCsv,
   filterResponses,
 } from '../survey-analytics';
-import { parseCsvBuffer, parseMatrixToDataset } from '../survey-parser';
+import {
+  parseCsvBuffer,
+  parseMatrixToDataset,
+  parseXlsxBuffer,
+} from '../survey-parser';
 import type { DashboardFilters } from '../types';
 
 const CSV_PATH = path.resolve(
   __dirname,
   '../../../Encuesta de Satisfacción de Servicios - Support Brigades(Sheet1).csv',
+);
+
+const XLSX_PATH = path.resolve(
+  __dirname,
+  '../../../Encuesta de Satisfacción de Servicios - Support Brigades.xlsx',
 );
 
 const DEFAULT_FILTERS: DashboardFilters = {
@@ -28,6 +37,11 @@ const DEFAULT_FILTERS: DashboardFilters = {
 
 function loadRealCsvBuffer(): ArrayBuffer {
   const buf = fs.readFileSync(CSV_PATH);
+  return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+}
+
+function loadRealXlsxBuffer(): ArrayBuffer {
+  const buf = fs.readFileSync(XLSX_PATH);
   return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
 }
 
@@ -164,9 +178,37 @@ describe('Survey CSV parsing & Support Brigades analytics pipeline', () => {
     expect(dataset.responses[0].segment).toBe('promoter');
   });
 
-  it('matches bundled baseline-matrix.json identically with the raw CSV file', () => {
-    const csvDataset = parseCsvBuffer(loadRealCsvBuffer(), 'base');
+  it('matches bundled baseline-matrix.json identically with the official Excel file (44 responses)', async () => {
+    const xlsxDataset = await parseXlsxBuffer(loadRealXlsxBuffer(), 'base.xlsx');
     const baselineDataset = getBaselineDataset();
-    expect(baselineDataset.responses).toEqual(csvDataset.responses);
+
+    expect(baselineDataset.responses).toHaveLength(44);
+    expect(baselineDataset.responses).toEqual(xlsxDataset.responses);
+
+    const metrics = computeDashboardMetrics(baselineDataset.responses);
+    expect(metrics.total).toBe(44);
+    expect(metrics.uniqueCompanies).toBe(44);
+    expect(metrics.promoters).toBe(26);
+    expect(metrics.passives).toBe(15);
+    expect(metrics.detractors).toBe(3);
+    expect(metrics.nps).toBe(52.3);
+    expect(metrics.averageScore).toBe(8.64);
+
+    const unclassifiedImprovements = baselineDataset.responses
+      .filter((r) => r.hasMeaningfulImprovement && r.improvementThemes.length === 0)
+      .map((r) => [r.id, r.improvementComment]);
+    const unclassifiedStrengths = baselineDataset.responses
+      .filter((r) => r.hasMeaningfulStrength && r.strengthThemes.length === 0)
+      .map((r) => [r.id, r.strengthComment]);
+
+    expect(unclassifiedImprovements).toEqual([]);
+    expect(unclassifiedStrengths).toEqual([]);
+
+    const row46 = baselineDataset.responses.find((r) => r.id === 46);
+    expect(row46?.improvementThemes).toContain('presencia_supervision');
+
+    const row48 = baselineDataset.responses.find((r) => r.id === 48);
+    expect(row48?.improvementThemes).toContain('capacitaciones');
+    expect(row48?.improvementThemes).not.toContain('rotacion_personal');
   });
 });

@@ -43,7 +43,7 @@ describe('ISO 9001:2015 recommendations and specialist meta-prompt', () => {
     expect(clausesJoined).toContain('10.3');
 
     const draft = buildEditableRecommendationsDraft(recs, metrics);
-    expect(draft).toContain('NPS: +47.4');
+    expect(draft).toContain('NPS: +51.2');
     expect(draft).toContain('ISO 9001:2015');
   });
 
@@ -87,7 +87,7 @@ describe('ISO 9001:2015 recommendations and specialist meta-prompt', () => {
     expect(prompt).not.toContain('Assist Card');
     expect(prompt).toContain('9.3.2');
     expect(prompt).toContain('Comité mensual de calidad noviembre.');
-    expect(prompt).toContain('Net Promoter Score (NPS): **+47.4**');
+    expect(prompt).toContain('Net Promoter Score (NPS): **+51.2**');
   });
 
   it('builds distinct deliverables for all three MetaPromptFocus modes', () => {

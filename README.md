@@ -4,7 +4,7 @@ Dashboard ejecutivo en **Next.js (App Router)**, **TypeScript**, **Tailwind CSS*
 
 ## Funcionalidades principales
 
-- **Carga precargada + actualización instantánea en navegador**: Inicia con los 39 registros de la encuesta base y permite arrastrar nuevos archivos `.xlsx` (Microsoft Forms / SharePoint) o `.csv` (UTF-8 o Windows-1252) sin requerir base de datos.
+- **Carga precargada + actualización instantánea en navegador**: Inicia con los 44 registros de la encuesta base y permite arrastrar nuevos archivos `.xlsx` (Microsoft Forms / SharePoint) o `.csv` (UTF-8 o Windows-1252) sin requerir base de datos.
 - **Métricas NPS y análisis temporal**: Cálculo automático de Net Promoter Score, promedio, mediana, tasa de feedback accionable y evolución mensual.
 - **Taxonomía temática SST & Salud Ocupacional**: Clasificación automática de brechas de mejora (*Seguimiento y Docs*, *Salud Ocup. / EMOs*, *Rotación y Staff*, *Capacitaciones*, *Comunicación*, *Tiempos*, *Presencia y Supervisión*) y fortalezas con filtrado cruzado al hacer clic.
 - **Control de calidad muestral**: Detección e interruptor para excluir registros internos (*Support Brigades*) y aviso de contactos que responden por múltiples razones sociales.

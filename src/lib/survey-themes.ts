@@ -94,6 +94,7 @@ export const IMPROVEMENT_THEME_RULES: ThemeRule<ImprovementThemeId>[] = [
       /psicologia/,
       /enfermer/,
       /lectura/,
+      /equipo de salud/,
     ],
   },
   {
@@ -107,7 +108,7 @@ export const IMPROVEMENT_THEME_RULES: ThemeRule<ImprovementThemeId>[] = [
       /cambios en salud ocupacional/,
       /personal calificado/,
       /seleccion/,
-      /induccion/,
+      /\binduccion\b/,
       /desarrollo de sus profesionales/,
       /filtro/,
       /ampliar el equipo/,
@@ -176,6 +177,7 @@ export const IMPROVEMENT_THEME_RULES: ThemeRule<ImprovementThemeId>[] = [
     description: 'Mayor acompañamiento presencial y supervisión operativa del personal asignado.',
     patterns: [
       /presencia fisica/,
+      /presencialidad/,
       /supervision/,
       /involucrados al 100/,
     ],
@@ -191,6 +193,7 @@ export const STRENGTH_THEME_RULES: ThemeRule<StrengthThemeId>[] = [
     patterns: [
       /seguimiento/,
       /seguimento/,
+      /seguimeint/,
       /acompanamiento/,
       /contacto con sus clientes/,
       /pendiente/,
@@ -205,7 +208,7 @@ export const STRENGTH_THEME_RULES: ThemeRule<StrengthThemeId>[] = [
     shortLabel: 'Rapidez / SLA',
     description: 'Atención inmediata, cumplimiento de fechas establecidas, puntualidad y eficiencia.',
     patterns: [
-      /inmediata/,
+      /inmediat[oa]/,
       /rapid[oa]/,
       /pront[oa]/,
       /celere/,
